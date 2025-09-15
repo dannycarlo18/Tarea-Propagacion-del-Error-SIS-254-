@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Física y Química</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1,
+        h2 {
+            color: #444;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .problem-section {
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+
+        .step {
+            margin-bottom: 15px;
+        }
+
+        .step h3 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Calculadora para Problemas de Física y Química</h1>
+
+        <div class="problem-section">
+            <h2>1. Decaimiento Radiactivo de Carbono-14</h2>
+            <p>Calcula la edad de una muestra orgánica utilizando la vida media del Carbono-14.</p>
+            <div class="input-group">
+                <label for="halfLife">Vida media del Carbono-14 (años):</label>
+                <input type="number" id="halfLife" value="5730" step="any">
+            </div>
+            <div class="input-group">
+                <label for="percentRemaining">Porcentaje de Carbono-14 restante (%):</label>
+                <input type="number" id="percentRemaining" value="77.45" step="any">
+            </div>
+            <button onclick="calculateCarbon14()">Calcular Edad</button>
+            <div class="result" id="carbon14Result"></div>
+        </div>
+
+        <hr>
+
+        <div class="problem-section">
+            <h2>2. Ley de Enfriamiento de Newton</h2>
+            <p>Determina la hora de la muerte basándose en las temperaturas del cuerpo y el ambiente.</p>
+            <div class="input-group">
+                <label for="ambientTemp">Temperatura ambiente (°F):</label>
+                <input type="number" id="ambientTemp" value="69" step="any">
+            </div>
+            <div class="input-group">
+                <label for="initialTemp">Temperatura normal del cuerpo (°F):</label>
+                <input type="number" id="initialTemp" value="98.6" step="any">
+            </div>
+            <div class="input-group">
+                <label for="time1">Hora de la primera medición (ej. 21.30 para 9:30 PM):</label>
+                <input type="text" id="time1" value="21.30">
+            </div>
+            <div class="input-group">
+                <label for="temp1">Temperatura en la primera medición (°F):</label>
+                <input type="number" id="temp1" value="79.5" step="any">
+            </div>
+            <div class="input-group">
+                <label for="time2">Hora de la segunda medición (ej. 22.30 para 10:30 PM):</label>
+                <input type="text" id="time2" value="22.30">
+            </div>
+            <div class="input-group">
+                <label for="temp2">Temperatura en la segunda medición (°F):</label>
+                <input type="number" id="temp2" value="78.0" step="any">
+            </div>
+            <button onclick="calculateDeathTime()">Calcular Hora de Muerte</button>
+            <div class="result" id="newtonResult"></div>
+        </div>
+    </div>
+
+    <script>
+        // Función para resolver el problema de Carbono-14
+        function calculateCarbon14() {
+            const halfLife = parseFloat(document.getElementById('halfLife').value);
+            const percentRemaining = parseFloat(document.getElementById('percentRemaining').value);
+            const resultDiv = document.getElementById('carbon14Result');
+
+            if (isNaN(halfLife) || isNaN(percentRemaining) || halfLife <= 0 || percentRemaining <= 0 || percentRemaining > 100) {
+                resultDiv.innerHTML = "<p style='color:red;'>⚠️ Por favor, ingrese valores válidos.</p>";
+                return;
+            }
+
+            const ratio = percentRemaining / 100;
+            let output = "<h3>Procedimiento:</h3>";
+
+            // Paso 1: Calcular la constante k
+            const k = Math.log(0.5) / halfLife;
+            output += "<div class='step'><h4>Paso 1: Calcular la constante de decaimiento (k)</h4>";
+            output += `<p>La fórmula para la vida media es: <code>ln(0.5) = k * t_vida_media</code></p>`;
+            output += `<p>Sustituyendo los valores: <code>ln(0.5) = k * ${halfLife}</code></p>`;
+            output += `<p>Por lo tanto, <code>k = ln(0.5) / ${halfLife} = ${k.toFixed(8)}</code></p></div>`;
+
+            // Paso 2: Calcular el tiempo t
+            const t = Math.log(ratio) / k;
+            const tRounded = Math.round(t);
+            output += "<div class='step'><h4>Paso 2: Calcular el tiempo (t)</h4>";
+            output += `<p>La fórmula de decaimiento es: <code>f(t) / f(0) = e^(k*t)</code></p>`;
+            output += `<p>Esto es equivalente a: <code>ln(f(t) / f(0)) = k * t</code></p>`;
+            output += `<p>Sustituyendo los valores: <code>ln(${ratio}) = ${k.toFixed(8)} * t</code></p>`;
+            output += `<p>Por lo tanto, <code>t = ln(${ratio}) / ${k.toFixed(8)} = ${t.toFixed(2)}</code></p></div>`;
+
+            // Resultado final
+            output += "<h3>Resultado Final:</h3>";
+            output += `<p>La edad estimada de la muestra es de aproximadamente <strong>${tRounded} años</strong>.</p>`;
+
+            resultDiv.innerHTML = output;
+        }
+
+        // Función para resolver el problema de la Ley de Enfriamiento de Newton
+        function calculateDeathTime() {
+            const ambientTemp = parseFloat(document.getElementById('ambientTemp').value);
+            const initialTemp = parseFloat(document.getElementById('initialTemp').value);
+            const time1Str = document.getElementById('time1').value;
+            const temp1 = parseFloat(document.getElementById('temp1').value);
+            const time2Str = document.getElementById('time2').value;
+            const temp2 = parseFloat(document.getElementById('temp2').value);
+            const resultDiv = document.getElementById('newtonResult');
+
+            if (isNaN(ambientTemp) || isNaN(initialTemp) || isNaN(temp1) || isNaN(temp2)) {
+                resultDiv.innerHTML = "<p style='color:red;'>⚠️ Por favor, ingrese valores numéricos válidos.</p>";
+                return;
+            }
+
+            // Convertir horas y minutos a horas decimales
+            function toDecimalTime(timeStr) {
+                const parts = timeStr.split('.');
+                const hours = parseInt(parts[0]);
+                const minutes = parts.length > 1 ? parseInt(parts[1]) : 0;
+                return hours + minutes / 60;
+            }
+
+            const time1Dec = toDecimalTime(time1Str);
+            const time2Dec = toDecimalTime(time2Str);
+            const timeDiff = time2Dec - time1Dec;
+
+            if (timeDiff <= 0) {
+                resultDiv.innerHTML = "<p style='color:red;'>⚠️ La segunda medición debe ser posterior a la primera.</p>";
+                return;
+            }
+
+            let output = "<h3>Procedimiento:</h3>";
+
+            // Paso 1: Calcular la constante k
+            const tempDiff1 = temp1 - ambientTemp;
+            const tempDiff2 = temp2 - ambientTemp;
+            const ratioDiff = tempDiff1 / tempDiff2;
+            const k = Math.log(ratioDiff) / timeDiff;
+
+            output += "<div class='step'><h4>Paso 1: Calcular la constante de enfriamiento (k)</h4>";
+            output += `<p>Usamos las dos mediciones para encontrar k. Las temperaturas se miden una hora después (<code>t_diff = ${timeDiff}</code> horas).</p>`;
+            output += `<p>Tenemos la relación: <code>(T1 - Ts) / (T2 - Ts) = e^(k * t_diff)</code></p>`;
+            output += `<p><code>(${temp1} - ${ambientTemp}) / (${temp2} - ${ambientTemp}) = e^(k * ${timeDiff})</code></p>`;
+            output += `<p><code>${tempDiff1} / ${tempDiff2} = e^(k * ${timeDiff})</code></p>`;
+            output += `<p><code>${ratioDiff.toFixed(4)} = e^(k * ${timeDiff})</code></p>`;
+            output += `<p>Aplicando logaritmo natural: <code>k = ln(${ratioDiff.toFixed(4)}) / ${timeDiff} = ${k.toFixed(4)}</code></p></div>`;
+
+            // Paso 2: Calcular el tiempo desde la muerte hasta la primera medición (t)
+            const initialDiff = initialTemp - ambientTemp;
+            const t = Math.log(tempDiff1 / initialDiff) / (-k);
+            const tHours = Math.floor(t);
+            const tMinutes = Math.round((t - tHours) * 60);
+
+            output += "<div class='step'><h4>Paso 2: Calcular el tiempo transcurrido desde la muerte (t)</h4>";
+            output += `<p>Usamos la primera medición para encontrar el tiempo 't' desde la muerte: <code>(T1 - Ts) / (T0 - Ts) = e^(-k*t)</code></p>`;
+            output += `<p><code>(${temp1} - ${ambientTemp}) / (${initialTemp} - ${ambientTemp}) = e^(-${k.toFixed(4)}*t)</code></p>`;
+            output += `<p><code>${tempDiff1} / ${initialDiff} = e^(-${k.toFixed(4)}*t)</code></p>`;
+            output += `<p>Aplicando logaritmo natural: <code>t = ln(${tempDiff1 / initialDiff}) / (-${k.toFixed(4)}) = ${t.toFixed(2)}</code> horas</p>`;
+            output += `<p>Esto equivale a ${tHours} horas y ${tMinutes} minutos.</p></div>`;
+
+            // Paso 3: Determinar la hora de la muerte
+            const firstMeasurementTime = new Date();
+            firstMeasurementTime.setHours(Math.floor(time1Dec), Math.round((time1Dec - Math.floor(time1Dec)) * 60), 0, 0);
+
+            const deathTime = new Date(firstMeasurementTime.getTime() - t * 60 * 60 * 1000);
+            const deathTimeStr = deathTime.toLocaleString('es-ES', { hour: 'numeric', minute: 'numeric', hour12: true });
+
+            output += "<div class='step'><h4>Paso 3: Determinar la hora de la muerte</h4>";
+            output += `<p>La primera medición se realizó a las <strong>${time1Str} PM</strong>. </p>`;
+            output += `<p>Restando el tiempo transcurrido (${tHours} horas y ${tMinutes} minutos), la hora de la muerte es aproximadamente <strong>${deathTimeStr}</strong>.</p></div>`;
+
+            resultDiv.innerHTML = output;
+        }
+    </script>
+
+</body>
+
+</html>
